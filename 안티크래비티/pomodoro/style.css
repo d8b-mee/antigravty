@@ -1,0 +1,158 @@
+:root {
+    --bg-color: #1e1e2e;
+    --text-color: #cdd6f4;
+    --primary-color: #f9e2af;
+    /* Yellow */
+    /* Sky Blue */
+    --secondary-color: #fab387;
+    /* Pause Orange */
+    --tertiary-color: #89b4fa;
+    /* Reset Blue */
+    --break-color: #a6e3a1;
+    /* Break Green */
+    --surface-color: #313244;
+    --overlay-color: #45475a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+.timer-container {
+    background-color: var(--surface-color);
+    padding: 3rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.timer-container:hover {
+    transform: translateY(-5px);
+}
+
+.mode-indicator {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.timer-display {
+    font-size: 5rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #181825;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+.secondary {
+    background-color: var(--secondary-color);
+    color: var(--bg-color);
+}
+
+.tertiary {
+    background-color: var(--overlay-color);
+    color: var(--text-color);
+}
+
+.mode-switch {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--surface-color);
+    padding: 0.5rem;
+    border-radius: 1rem;
+}
+
+.mode-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.mode-btn.active {
+    background-color: var(--overlay-color);
+    opacity: 1;
+    font-weight: 600;
+}
+
+/* Break Mode Styles */
+body.break-mode {
+    --primary-color: var(--break-color);
+}
+
+body.break-mode .mode-indicator {
+    color: var(--break-color);
+}
+
+.chart-container {
+    background-color: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
